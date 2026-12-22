@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:savanna",
+    "minecraft:sparse_jungle",
+    "minecraft:forest",
+    "minecraft:windswept_savanna"
+  ]
+}

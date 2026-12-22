@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tensura:miasmic_plains",
+      "required": false
+    },
+    "minecraft:swamp",
+    "minecraft:dark_forest",
+    "minecraft:mangrove_swamp"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "tensura_world:tensura",
+        "settings": "minecraft:overworld",
+        "biome_source": {
+          "type": "tensura_world:tensura",
+          "outside": {
+            "type": "minecraft:multi_noise",
+            "preset": "minecraft:overworld"
+          },
+          "sets": {
+            "jura": "#tensura_world:jura",
+            "dwargon": "#tensura_world:dwargon",
+            "dwargon_peaks": "#tensura_world:dwargon_peaks",
+            "ice": "#tensura_world:ice",
+            "ice_peaks": "#tensura_world:ice_peaks",
+            "empire": "#tensura_world:empire",
+            "falmuth": "#tensura_world:falmuth",
+            "ingrassia": "#tensura_world:ingrassia",
+            "brumund": "#tensura_world:brumund",
+            "western": "#tensura_world:western",
+            "ruberion": "#tensura_world:ruberion",
+            "barren": "#tensura_world:barren",
+            "sarion": "#tensura_world:sarion",
+            "ulgrasia": "#tensura_world:ulgrasia",
+            "frumbrosia": "#tensura_world:frumbrosia",
+            "yuuraazania": "#tensura_world:yuuraazania",
+            "shitav": "#tensura_world:shitav",
+            "dragons": "#tensura_world:dragons",
+            "eldorado": "#tensura_world:eldorado",
+            "beach": "#tensura_world:beach",
+            "snowy_beach": "#tensura_world:snowy_beach",
+            "river": "#tensura_world:river",
+            "frozen_river": "#tensura_world:frozen_river",
+            "ocean_shallow": "#tensura_world:ocean_shallow",
+            "ocean_shallow_cold": "#tensura_world:ocean_shallow_cold",
+            "ocean_shallow_warm": "#tensura_world:ocean_shallow_warm",
+            "ocean_deep": "#tensura_world:ocean_deep",
+            "ocean_deep_cold": "#tensura_world:ocean_deep_cold",
+            "ocean_deep_warm": "#tensura_world:ocean_deep_warm"
+          }
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}

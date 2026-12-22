@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="tensura_world"
+version="${file.jarVersion}"
+displayName="Tensura World"
+description='''A 50,000 x 50,000 block world type shaped like the continent of "That Time I Got Reincarnated as a Slime".
+Create a new world and choose the world type "Tensura World". Spawn is in the middle of the Jura Great Forest.'''
+
+[[dependencies.tensura_world]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tensura_world]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

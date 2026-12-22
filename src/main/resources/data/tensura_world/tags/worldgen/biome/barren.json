@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tensura:barren_lands",
+      "required": false
+    },
+    "minecraft:desert",
+    {
+      "id": "tensura:desert_of_death",
+      "required": false
+    },
+    "minecraft:badlands"
+  ]
+}
