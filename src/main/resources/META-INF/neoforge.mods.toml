@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="tensura_world"
-version="${file.jarVersion}"
+version="1.0.0"
 displayName="Tensura World"
 description='''A 50,000 x 50,000 block world type shaped like the continent of "That Time I Got Reincarnated as a Slime".
 Create a new world and choose the world type "Tensura World". Spawn is in the middle of the Jura Great Forest.'''
