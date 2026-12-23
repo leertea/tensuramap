@@ -12,6 +12,14 @@ Spawn: Mitte des Jura-Waldes (Block 0,0).
 
 Schlägt der Build fehl: Log kopieren und mir schicken. Passt die NeoForge-Version nicht, `neo_version` in `gradle.properties` ändern.
 
+## Neu in Version 1.1
+- Welt ist 704 Blöcke hoch (y -64 bis 639), Dwargon hat Berge bis ca. y 500.
+- Mehr Hügel überall, Flüsse mit Wasser (keine trockenen Gräben mehr), keine Eisberge an falschen Küsten.
+- Osten mehr Wälder, Westen etwas mehr Vanilla-Bäume, Wüste ohne Grünflächen.
+- Orte (Liste und Karte: `LANDMARKS.md`, `landmarks_map.png`): Veldoras Höhle, 12 Zwergendörfer + Zwergenstadt Dwargon,
+  Elfendorf (Sarion), Städte der westlichen Nationen und des östlichen Reichs, Eingang zu Ramiris Labyrinth (Eldorado-Insel).
+- Das Labyrinth-Tor ist ein Bauwerk als Platzhalter. Das echte Tensura-Portal setzt du dort mit `/place structure <id>`.
+
 ## Anpassen
 - Biome je Reich: `tools/gen_data.py` (erstes Biom = Hauptbiom), dann `python tools/gen_data.py`.
   Tensura-Biom-IDs sind geraten (`tensura:ancient_forest`, `barren_lands`, `miasmic_plains`, `desert_of_death`); fehlen sie, werden sie übersprungen.

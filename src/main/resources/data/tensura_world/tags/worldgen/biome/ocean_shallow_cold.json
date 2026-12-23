@@ -2,6 +2,6 @@
   "replace": false,
   "values": [
     "minecraft:cold_ocean",
-    "minecraft:frozen_ocean"
+    "minecraft:ocean"
   ]
 }

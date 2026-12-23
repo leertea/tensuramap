@@ -3,6 +3,7 @@ package com.tensuraworld.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.tensuraworld.landmark.Landmarks;
 import com.tensuraworld.map.MapData;
 import com.tensuraworld.map.Noise;
 import com.tensuraworld.map.Regions;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 
 /**
@@ -66,8 +68,13 @@ public class TensuraBiomeSource extends BiomeSource {
 
         double h = Terrain.height(x, z);
         if (y < h - 28.0 && y < 48) {
-            // deep underground: vanilla cave biomes (lush caves, dripstone caves, deep dark)
-            return outside.getNoiseBiome(qx, qy, qz, sampler);
+            // deep underground: only the vanilla cave biomes. Everything else (e.g. frozen oceans) would
+            // make surface features such as icebergs appear at the wrong places, because many features
+            // look up the biome at the bottom of the world.
+            Holder<Biome> cave = outside.getNoiseBiome(qx, qy, qz, sampler);
+            if (cave.is(Biomes.LUSH_CAVES) || cave.is(Biomes.DRIPSTONE_CAVES) || cave.is(Biomes.DEEP_DARK)) {
+                return cave;
+            }
         }
 
         double sd = Terrain.coastDistance(x, z);
@@ -83,7 +90,9 @@ public class TensuraBiomeSource extends BiomeSource {
             primary = Regions.primaryWeight(region);
             if (sd < 55.0 && region != Regions.DWARGON) {
                 key = region == Regions.ICE ? "snowy_beach" : "beach";
-            } else if (Terrain.riverStrength(x, z) > 0.5) {
+            } else if (Landmarks.clearing(x, z)) {
+                key = "clearing";
+            } else if (h < 62.0 && Terrain.riverStrength(x, z) > 0.5) {
                 key = region == Regions.ICE ? "frozen_river" : "river";
             } else {
                 key = Regions.KEYS[region];

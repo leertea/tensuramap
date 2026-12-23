@@ -20,27 +20,29 @@ MAP_BLOCKS = 50000.0
 
 # id: (name, colour, base height above sea, noise amplitude, ridge mix 0..1)
 REGIONS = {
-    0:  ("ocean",       (40, 70, 140),   0,   0, 0.00),
-    1:  ("jura",        (20, 120, 40),   8,  14, 0.10),
-    2:  ("dwargon",     (130, 90, 60),  60,  75, 0.85),
-    3:  ("ice",         (220, 240, 250), 22,  45, 0.55),
-    4:  ("empire",      (200, 180, 60),  20,  24, 0.25),
-    5:  ("falmuth",     (150, 200, 100),  8,  12, 0.10),
-    6:  ("ingrassia",   (120, 180, 90),   6,   9, 0.05),
-    7:  ("brumund",     (200, 120, 60),   7,  10, 0.10),
-    8:  ("western",     (90, 200, 90),    5,   9, 0.05),
-    9:  ("ruberion",    (230, 160, 200), 16,  22, 0.35),
-    10: ("barren",      (210, 170, 90),  10,  22, 0.30),
-    11: ("sarion",      (90, 60, 110),    3,   6, 0.00),
-    12: ("ulgrasia",    (180, 200, 60),   5,   9, 0.10),
-    13: ("frumbrosia",  (250, 230, 120), 14,  24, 0.30),
-    14: ("yuuraazania", (220, 120, 40),  10,  16, 0.20),
-    15: ("shitav",      (120, 40, 60),   14,  22, 0.35),
-    16: ("dragons",     (180, 60, 30),   42,  55, 0.60),
-    17: ("eldorado",    (40, 200, 150),  10,  18, 0.20),
+    0:  ("ocean",       (40, 70, 140),    0,   0, 0.00),
+    1:  ("jura",        (20, 120, 40),   14,  38, 0.15),
+    2:  ("dwargon",     (130, 90, 60),   55, 215, 0.90),
+    3:  ("ice",         (220, 240, 250), 30, 120, 0.60),
+    4:  ("empire",      (200, 180, 60),  24,  60, 0.30),
+    5:  ("falmuth",     (150, 200, 100), 12,  36, 0.12),
+    6:  ("ingrassia",   (120, 180, 90),  10,  30, 0.10),
+    7:  ("brumund",     (200, 120, 60),  12,  32, 0.12),
+    8:  ("western",     (90, 200, 90),    9,  30, 0.10),
+    9:  ("ruberion",    (230, 160, 200), 22,  55, 0.40),
+    10: ("barren",      (210, 170, 90),  14,  46, 0.35),
+    11: ("sarion",      (90, 60, 110),    6,  20, 0.00),
+    12: ("ulgrasia",    (180, 200, 60),   8,  22, 0.10),
+    13: ("frumbrosia",  (250, 230, 120), 18,  40, 0.30),
+    14: ("yuuraazania", (220, 120, 40),  14,  36, 0.25),
+    15: ("shitav",      (120, 40, 60),   18,  44, 0.40),
+    16: ("dragons",     (180, 60, 30),   50, 130, 0.70),
+    17: ("eldorado",    (40, 200, 150),  12,  34, 0.20),
 }
 # extra mountain at the Dwargon volcano (pixel position in the 1200x1200 image), sigma in pixels
-DWARGON_PEAK = (795.0, 481.0, 38.0, 70.0, 25.0)   # x, y, sigma, +base, +amp
+DWARGON_PEAK = (795.0, 481.0, 36.0, 90.0, 90.0)  # x, y, sigma, +base, +amp
+AMP_SCALE = 2.0                                   # amp is stored as amp/AMP_SCALE in one byte
+CLOSE_RADIUS = 4                                  # px: sea channels narrower than ~2x this are filled (they stay dry)
 SMOOTH_SIGMA = 14.0                               # blends the region parameters over ~580 blocks
 
 
@@ -60,6 +62,16 @@ def main(src, dst):
     dist = ((im[:, :, None, :] - pal[None, None, :, :]) ** 2).sum(-1)
     reg = np.array(ids, dtype=np.uint8)[dist.argmin(-1)]
     land = reg > 0
+    # fill narrow sea channels / tiny lakes: Minecraft aquifers leave them dry
+    yy0, xx0 = np.ogrid[-CLOSE_RADIUS:CLOSE_RADIUS + 1, -CLOSE_RADIUS:CLOSE_RADIUS + 1]
+    disk = (xx0 * xx0 + yy0 * yy0) <= CLOSE_RADIUS * CLOSE_RADIUS
+    pad = CLOSE_RADIUS + 2
+    closed = ndi.binary_closing(np.pad(land, pad), structure=disk)[pad:-pad, pad:-pad]
+    add = closed & ~land
+    if add.any():
+        idx = ndi.distance_transform_edt(~land, return_distances=False, return_indices=True)
+        reg = np.where(add, reg[idx[0], idx[1]], reg).astype(np.uint8)
+        land = reg > 0
 
     sd = np.where(land, ndi.distance_transform_edt(land) - 0.5, -(ndi.distance_transform_edt(~land) - 0.5))
     sd = ndi.gaussian_filter(sd, 1.2)
@@ -79,7 +91,7 @@ def main(src, dst):
     origin_x, origin_y = float(jx.mean()), float(jy.mean())
     bpp = MAP_BLOCKS / w
 
-    planes = [reg, sdf, np.clip(base, 0, 255).astype(np.uint8), np.clip(amp, 0, 255).astype(np.uint8),
+    planes = [reg, sdf, np.clip(base, 0, 255).astype(np.uint8), np.clip(amp / AMP_SCALE, 0, 255).astype(np.uint8),
               np.clip(ridge * 255, 0, 255).astype(np.uint8)]
     with gzip.open(dst, "wb", compresslevel=9) as f:
         f.write(struct.pack(">iiiiff", 0x544D4150, w, h, 0, 0, 0)[:12])   # magic, w, h

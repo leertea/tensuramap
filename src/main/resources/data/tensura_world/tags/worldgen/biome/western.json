@@ -2,8 +2,9 @@
   "replace": false,
   "values": [
     "minecraft:plains",
+    "minecraft:forest",
     "minecraft:birch_forest",
     "minecraft:meadow",
-    "minecraft:forest"
+    "minecraft:flower_forest"
   ]
 }

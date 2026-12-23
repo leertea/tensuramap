@@ -194,7 +194,7 @@ public final class MapData {
 
     /** Height noise amplitude in blocks. */
     public double ampAt(double px, double py) {
-        return bilinear(amp, px, py);
+        return bilinear(amp, px, py) * 2.0;
     }
 
     /** 0 = rolling hills, 1 = sharp mountain ridges. */

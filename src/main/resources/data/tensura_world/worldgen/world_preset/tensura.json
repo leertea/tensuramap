@@ -1,7 +1,7 @@
 {
   "dimensions": {
     "minecraft:overworld": {
-      "type": "minecraft:overworld",
+      "type": "tensura_world:tall_overworld",
       "generator": {
         "type": "tensura_world:tensura",
         "settings": "minecraft:overworld",
@@ -31,6 +31,7 @@
             "shitav": "#tensura_world:shitav",
             "dragons": "#tensura_world:dragons",
             "eldorado": "#tensura_world:eldorado",
+            "clearing": "#tensura_world:clearing",
             "beach": "#tensura_world:beach",
             "snowy_beach": "#tensura_world:snowy_beach",
             "river": "#tensura_world:river",
